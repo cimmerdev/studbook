@@ -1,5 +1,6 @@
 package cimmerdev.studbook.api;
 
+import cimmerdev.studbook.util.ComponentCodec;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.chat.Component;
@@ -15,9 +16,9 @@ public record EntityInfoTag(
 ) {
     public static final Codec<EntityInfoTag> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.fieldOf("tag_name").forGetter(EntityInfoTag::tag_name),
-            ExtraCodecs.COMPONENT.fieldOf("translated_name").forGetter(EntityInfoTag::translated_name),
+            ComponentCodec.CODEC.fieldOf("translated_name").forGetter(EntityInfoTag::translated_name),
             TagVarType.CODEC.fieldOf("variable_type").forGetter(EntityInfoTag::variable_type),
-            Codec.unboundedMap(Codec.STRING, ExtraCodecs.COMPONENT).fieldOf("mapped_values").forGetter(EntityInfoTag::mapped_values)
+            Codec.unboundedMap(Codec.STRING, ComponentCodec.CODEC).fieldOf("mapped_values").forGetter(EntityInfoTag::mapped_values)
     ).apply(instance, EntityInfoTag::new)
     );
 

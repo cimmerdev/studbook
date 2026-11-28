@@ -15,6 +15,7 @@ import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.text.StyledEditorKit;
+import java.util.Arrays;
 import java.util.List;
 
 public enum Gender implements StringRepresentable {
@@ -75,7 +76,10 @@ public enum Gender implements StringRepresentable {
         return this.name;
     }
 
-    public static final Codec<Gender> CODEC = StringRepresentable.fromEnum(Gender::values);
+    public static final Codec<Gender> CODEC = StringRepresentable.fromEnum(Gender::values, name -> Arrays.stream(Gender.values())
+            .filter(g -> g.getSerializedName().equals(name))
+            .findFirst()
+            .orElse(null));
 
     public static Gender getGender(EntityGenderTag genderTag, CompoundTag entityTag) {
         if (genderTag != null) {
