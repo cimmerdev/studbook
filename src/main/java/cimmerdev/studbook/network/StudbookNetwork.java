@@ -69,7 +69,7 @@ public class StudbookNetwork
         CHANNEL.messageBuilder(ClientboundOpenLineagePacket.class, 0, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(ClientboundOpenLineagePacket::encode)
                 .decoder(ClientboundOpenLineagePacket::decode)
-                .consumerNetworkThread(ClientboundOpenLineagePacket::handle)
+                .consumer(ClientboundOpenLineagePacket::handle)
                 .add();
     }
 
