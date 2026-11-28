@@ -15,9 +15,9 @@ public class EntityInfoEntry {
 
     public EntityInfoEntry(Component key, Component value) {
         Style keyStyle = key.getStyle();
-        this.displayText = Component.empty()
+        this.displayText = new TextComponent("")
                 .append(key)
-                .append(Component.literal(": ").withStyle(keyStyle))
+                .append(new TextComponent(": ").withStyle(keyStyle))
                 .append(value);
     }
 

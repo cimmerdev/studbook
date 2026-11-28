@@ -19,46 +19,46 @@ public enum Gender implements StringRepresentable {
     NONE("none") {
         @Override
         public Component getSymbol() {
-            return Component.empty();
+            return new TextComponent("");
         }
 
         @Override
         public Component getDisplayName() {
-            return Component.literal("None");
+            return new TextComponent("None");
         }
 
     },
     MALE("male") {
         @Override
         public Component getSymbol() {
-            return Component.literal("♂").withStyle(style -> style.withColor(0x0380fc));
+            return new TextComponent("♂").withStyle(style -> style.withColor(0x0380fc));
         }
 
         @Override
         public Component getDisplayName() {
-            return Component.translatable("studbook.gui.sidepanel.gender.male").withStyle(style -> style.withColor(0x0380fc));
+            return new TranslatableComponent("studbook.gui.sidepanel.gender.male").withStyle(style -> style.withColor(0x0380fc));
         }
     },
     FEMALE("female") {
         @Override
         public Component getSymbol() {
-            return Component.literal("♀").withStyle(style -> style.withColor(0xfc037e));
+            return new TextComponent("♀").withStyle(style -> style.withColor(0xfc037e));
         }
 
         @Override
         public Component getDisplayName() {
-            return Component.translatable("studbook.gui.sidepanel.gender.female").withStyle(style -> style.withColor(0xfc037e));
+            return new TranslatableComponent("studbook.gui.sidepanel.gender.female").withStyle(style -> style.withColor(0xfc037e));
         }
     },
     OMNIGENDER("omnigender") {
         @Override
         public Component getSymbol() {
-            return Component.literal("⚥").withStyle(style -> style.withColor(0x7e03fc));
+            return new TextComponent("⚥").withStyle(style -> style.withColor(0x7e03fc));
         }
 
         @Override
         public Component getDisplayName() {
-            return Component.translatable("studbook.gui.sidepanel.gender.omnigender").withStyle(style -> style.withColor(0x7e03fc));
+            return new TranslatableComponent("studbook.gui.sidepanel.gender.omnigender").withStyle(style -> style.withColor(0x7e03fc));
         }
     };
 

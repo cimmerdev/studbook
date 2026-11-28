@@ -41,7 +41,7 @@ public class ReloadEventHandler {
                 Pack.ResourcesSupplier resourcesSupplier = (id) -> new PathPackResources(id, DATAPACK_DIR, false);
                 Pack configPack = Pack.readMetaAndCreate(
                         packId,
-                        Component.literal("Studbook default datapack"),
+                        new TextComponent("Studbook default datapack"),
                         false,
                         resourcesSupplier,
                         PackType.SERVER_DATA,

@@ -92,7 +92,7 @@ public class LineageScreen extends Screen {
     };
 
     public LineageScreen(List<NodeWidgetData> data, UUID targetEntity) {
-        super(Component.literal("Lineage Screen"));
+        super(new TextComponent("Lineage Screen"));
         this.firstTarget = targetEntity;
         viewport = new LineageTreeViewportWidget(viewportX, viewportY, (int) (WINDOW_INSIDE_WIDTH * viewportScale), (int) (WINDOW_INSIDE_HEIGHT * viewportScale), this, LineageLayoutEngine.calculateLayout(data));
     }
@@ -143,7 +143,7 @@ public class LineageScreen extends Screen {
         guiGraphics.pose().scale(viewportScale, viewportScale, 1.f);
         RenderSystem.enableBlend();
         guiGraphics.blit(ADVANCEMENT_WINDOW, viewportX, viewportY, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
-        guiGraphics.drawString(font, Component.translatable("studbook.gui.viewport.title") , (viewportX + WINDOW_TITLE_X), (viewportY + WINDOW_TITLE_Y), 4210752, false);
+        guiGraphics.drawString(font, new TranslatableComponent("studbook.gui.viewport.title") , (viewportX + WINDOW_TITLE_X), (viewportY + WINDOW_TITLE_Y), 4210752, false);
         guiGraphics.pose().popPose();
 
         // side panel texture 252x140 px
@@ -195,33 +195,33 @@ public class LineageScreen extends Screen {
         assert minecraft.level != null;
         long currentTime = minecraft.level.getGameTime();
 
-        targetNodeText.setMessage(Component.literal(nodeData.name));
+        targetNodeText.setMessage(new TextComponent(nodeData.name));
         targetNodeText.setPosition(this.width/4 - targetNodeText.getWidth()/2, this.height/2 - (targetNodeText.getHeight()/2));
 
         Component genderText;
         if(nodeData.gender != Gender.NONE) {
-            genderText = Component.empty()
-                    .append(Component.literal(" | ")).withStyle(ChatFormatting.GRAY)
-                    .append(Component.translatable("studbook.gui.sidepanel.gender"))
+            genderText = new TextComponent("")
+                    .append(new TextComponent(" | ")).withStyle(ChatFormatting.GRAY)
+                    .append(new TranslatableComponent("studbook.gui.sidepanel.gender"))
                     .append(Gender.getTranslatableGender(EntityTypeInfoListener.getGenderTagInfo(nodeData.entityType), nodeData.getEntityTag()));
         }
-        else genderText = Component.empty();
+        else genderText = new TextComponent("");
 
         Component timeText;
         if(ClientConfig.shouldDisplayBirthTime() && nodeData.getBirthTimeWorld() >= 0)
         {
-            timeText = Component.empty()
-                    .append(Component.literal(", ")).withStyle(ChatFormatting.GRAY)
+            timeText = new TextComponent("")
+                    .append(new TextComponent(", ")).withStyle(ChatFormatting.GRAY)
                     .append(ClientConfig.getBirthTimeFormat(nodeData.getBirthTimeWorld(), currentTime));
         }
-        else timeText = Component.empty();
+        else timeText = new TextComponent("");
 
-        Component finalStatusText = Component.empty()
-                .append(Component.translatable("studbook.gui.sidepanel.status").withStyle(ChatFormatting.GRAY))
+        Component finalStatusText = new TextComponent("")
+                .append(new TranslatableComponent("studbook.gui.sidepanel.status").withStyle(ChatFormatting.GRAY))
                 .append(nodeData.status.getStatusText(nodeData.deathCause, nodeData.getDeathTimeWorld(), currentTime))
                 .append(genderText)
-                .append(Component.literal("\n"))
-                .append(Component.translatable("studbook.gui.sidepanel.breeder", nodeData.breeder).withStyle(ChatFormatting.GRAY))
+                .append(new TextComponent("\n"))
+                .append(new TranslatableComponent("studbook.gui.sidepanel.breeder", nodeData.breeder).withStyle(ChatFormatting.GRAY))
                 .append(timeText);
         statusNodeText.setMessage(finalStatusText);
         statusNodeText.setPosition(this.width/4 - statusNodeText.getWidth()/2, this.height/2 + FONT_LINE_HEIGHT); // as name of max length can only take 2 rows
@@ -239,7 +239,7 @@ public class LineageScreen extends Screen {
                         newList.add(new EntityInfoEntry(tagInfo.translated_name(), translated_value));
                     }
                     else {
-                        newList.add(new EntityInfoEntry(tagInfo.translated_name(), Component.literal(result)));
+                        newList.add(new EntityInfoEntry(tagInfo.translated_name(), new TextComponent(result)));
                     }
                 }
             }

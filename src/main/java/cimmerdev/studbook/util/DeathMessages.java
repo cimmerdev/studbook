@@ -15,9 +15,9 @@ public class DeathMessages {
             ItemStack weapon = livingAttacker.getMainHandItem();
             if (!weapon.isEmpty() && weapon.hasCustomHoverName()) {
                 // key format "death.attack.mob.item"
-                return Component.translatable(
+                return new TranslatableComponent(
                         "death.attack." + baseId + ".item",
-                        Component.empty(),
+                        new TextComponent(""),
                         attacker.getDisplayName(),
                         weapon.getDisplayName()
                 );
@@ -26,13 +26,13 @@ public class DeathMessages {
         if (attacker != null) {
             // key format "death.attack.mob.player"
             String key = "base".equals(baseId) || "player".equals(baseId) ? "death.attack." + baseId : "death.attack.mob";
-            return Component.translatable(
+            return new TranslatableComponent(
                     key,
-                    Component.empty(),
+                    new TextComponent(""),
                     attacker.getDisplayName()
             );
         }
-        return Component.translatable("death.attack." + baseId, Component.empty());
+        return new TranslatableComponent("death.attack." + baseId, new TextComponent(""));
     }
 }
 

@@ -4,6 +4,8 @@ import cimmerdev.studbook.api.TagVarType;
 import cimmerdev.studbook.gui.EntityInfoEntry;
 import cimmerdev.studbook.data.NodeWidgetData;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,10 +22,10 @@ public class VanillaEntityTags {
         if (rawResult != null) {
             double result = ((double) rawResult);
             String value = String.format("%.1f", result / 2);
-            Component translated_value = Component.empty()
-                    .append(Component.literal(value).withStyle(style -> style.withColor(getAttributeColorByRarity(result, 15.f, 30.f))))
-                    .append(Component.translatable("studbook.units.generic.max_health"));
-            Component translated_name = Component.translatable("attribute.name.generic.max_health");//.withStyle(ChatFormatting.YELLOW);
+            Component translated_value = new TextComponent("")
+                    .append(new TextComponent(value).withStyle(style -> style.withColor(getAttributeColorByRarity(result, 15.f, 30.f))))
+                    .append(new TranslatableComponent("studbook.units.generic.max_health"));
+            Component translated_name = new TranslatableComponent("attribute.name.generic.max_health");//.withStyle(ChatFormatting.YELLOW);
                 list.add(new EntityInfoEntry(translated_name, translated_value));
         }
 
@@ -31,10 +33,10 @@ public class VanillaEntityTags {
         if (rawResult != null) {
             double result = ((double) rawResult);
             String value = String.format("%.2f", result * 42.16);
-            Component translated_value = Component.empty()
-                    .append(Component.literal(value).withStyle(style -> style.withColor(getAttributeColorByRarity(result, 0.1125f, 0.3375f))))
-                    .append(Component.translatable("studbook.units.generic.movement_speed"));
-            Component translated_name = Component.translatable("attribute.name.generic.movement_speed"); //.withStyle(ChatFormatting.YELLOW);
+            Component translated_value = new TextComponent("")
+                    .append(new TextComponent(value).withStyle(style -> style.withColor(getAttributeColorByRarity(result, 0.1125f, 0.3375f))))
+                    .append(new TranslatableComponent("studbook.units.generic.movement_speed"));
+            Component translated_name = new TranslatableComponent("attribute.name.generic.movement_speed"); //.withStyle(ChatFormatting.YELLOW);
             list.add(new EntityInfoEntry(translated_name, translated_value));
         }
 
@@ -42,10 +44,10 @@ public class VanillaEntityTags {
         if (rawResult != null) {
             double result = (double) rawResult;
             String value = String.format("%.2f", getJumpHeightBlocksPerSecond(result));
-            Component translated_value = Component.empty()
-                    .append(Component.literal(value).withStyle(style -> style.withColor(getAttributeColorByRarity(result, 0.4f, 1.f))))
-                    .append(Component.translatable("studbook.units.horse.jump_strength"));
-            Component translated_name = Component.translatable("attribute.name.horse.jump_strength");
+            Component translated_value = new TextComponent("")
+                    .append(new TextComponent(value).withStyle(style -> style.withColor(getAttributeColorByRarity(result, 0.4f, 1.f))))
+                    .append(new TranslatableComponent("studbook.units.horse.jump_strength"));
+            Component translated_name = new TranslatableComponent("attribute.name.horse.jump_strength");
             list.add(new EntityInfoEntry(translated_name, translated_value));
         }
 

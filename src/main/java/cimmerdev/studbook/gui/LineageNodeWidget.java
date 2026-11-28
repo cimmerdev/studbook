@@ -23,9 +23,9 @@ public class LineageNodeWidget extends AbstractWidget {
     MultiLineTextWidget iconsWidget = new MultiLineTextWidget(getMessage(), net.minecraft.client.Minecraft.getInstance().font);
 
     public LineageNodeWidget(int x, int y, int width, int height, NodeWidgetData data) {
-        super(x, y, width, height, Component.literal(data.name));
+        super(x, y, width, height, new TextComponent(data.name));
         this.data = data;
-        Component message = Component.empty()
+        Component message = new TextComponent("")
                 .append(data.gender.getSymbol())
                 .append(data.status.getStatusIcon());
         this.iconsWidget.setMessage(message);

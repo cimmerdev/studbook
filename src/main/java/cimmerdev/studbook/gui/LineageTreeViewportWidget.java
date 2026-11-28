@@ -43,7 +43,7 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     private final LineageScreen screen;
 
     public LineageTreeViewportWidget(int x, int y, int width, int height, LineageScreen sc, List<NodeWidgetData> nodesInput) {
-        super(x, y, width, height, Component.literal("Lineage Viewport"));
+        super(x, y, width, height, new TextComponent("Lineage Viewport"));
         screen = sc;
         for (NodeWidgetData node : nodesInput) {
             nodes.put(node.uuid, new LineageNodeWidget(node.getX(), node.getY(), NODE_WIDTH, NODE_HEIGHT, node));

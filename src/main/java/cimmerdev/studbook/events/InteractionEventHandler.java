@@ -66,7 +66,7 @@ public class InteractionEventHandler {
             event.setCanceled(true);
         }
         else {
-            if(CommonConfig.shouldTrack(targetMob)) player.sendSystemMessage(Component.translatable("studbook.chat.info.no_lineage").withStyle(ChatFormatting.RED));
+            if(CommonConfig.shouldTrack(targetMob)) player.sendSystemMessage(new TranslatableComponent("studbook.chat.info.no_lineage").withStyle(ChatFormatting.RED));
         }
     }
 }
