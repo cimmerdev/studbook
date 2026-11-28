@@ -7,6 +7,7 @@ import cimmerdev.studbook.data.LineageRecord;
 import cimmerdev.studbook.network.StudbookNetwork;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;

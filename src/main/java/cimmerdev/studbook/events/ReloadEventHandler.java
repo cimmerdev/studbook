@@ -3,6 +3,7 @@ package cimmerdev.studbook.events;
 import cimmerdev.studbook.Studbook;
 import cimmerdev.studbook.data.EntityTypeInfoListener;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
