@@ -115,6 +115,7 @@ public class NodeWidgetData {
                     mob.setLastHurtByMob(null);
                     mob.getNavigation().stop();
                     mob.noCulling = true;
+                    mob.setNoAi(true);
                 }
                 return cachedEntity;
             }
