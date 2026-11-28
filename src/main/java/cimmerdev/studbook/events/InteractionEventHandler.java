@@ -6,7 +6,7 @@ import cimmerdev.studbook.data.LineageManager;
 import cimmerdev.studbook.data.LineageRecord;
 import cimmerdev.studbook.network.StudbookNetwork;
 import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import net.minecraft.Util;
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
@@ -27,8 +27,8 @@ import java.util.Set;
 public class InteractionEventHandler {
     @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-        Player player = event.getEntity();
-        if (player.level().isClientSide() || !(player.level() instanceof ServerLevel serverLevel)) {
+        Player player = event.getPlayer();
+        if (player.level.isClientSide() || !(player.level instanceof ServerLevel serverLevel)) {
             return;
         }
         if (!(event.getTarget() instanceof AgeableMob targetMob)) {
@@ -44,7 +44,7 @@ public class InteractionEventHandler {
         }
         else if(heldItem.is(Items.NAME_TAG)&&heldItem.hasCustomHoverName()) {
             // delay to next tick when name is actually changed
-            MinecraftServer server = event.getLevel().getServer();
+            MinecraftServer server = event.getWorld().getServer();
             if (server != null) {
                 server.tell(new TickTask(server.getTickCount() + 1, () -> {
                     if (targetMob.isAlive() && targetMob.hasCustomName()) {
@@ -67,7 +67,7 @@ public class InteractionEventHandler {
             event.setCanceled(true);
         }
         else {
-            if(CommonConfig.shouldTrack(targetMob)) player.sendSystemMessage(new TranslatableComponent("studbook.chat.info.no_lineage").withStyle(ChatFormatting.RED));
+            if(CommonConfig.shouldTrack(targetMob)) player.sendMessage(new TranslatableComponent("studbook.chat.info.no_lineage").withStyle(ChatFormatting.RED), Util.NIL_UUID);
         }
     }
 }

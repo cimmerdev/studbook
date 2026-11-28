@@ -2,10 +2,7 @@ package cimmerdev.studbook.events;
 
 import cimmerdev.studbook.Studbook;
 import cimmerdev.studbook.data.EntityTypeInfoListener;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraftforge.event.AddPackFindersEvent;
@@ -15,6 +12,7 @@ import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.forgespi.locating.IModFile;
+import net.minecraftforge.resource.PathResourcePack;
 
 import java.io.IOException;
 import java.nio.file.*;
@@ -39,20 +37,21 @@ public class ReloadEventHandler {
 
                 String packId = "studbook_default_pack";
 
-                Pack.ResourcesSupplier resourcesSupplier = (id) -> new PathPackResources(id, DATAPACK_DIR, false);
-                Pack configPack = Pack.readMetaAndCreate(
-                        packId,
-                        new TextComponent("Studbook default datapack"),
-                        false,
-                        resourcesSupplier,
-                        PackType.SERVER_DATA,
-                        Pack.Position.TOP,
-                        PackSource.BUILT_IN
-                );
-                if (configPack != null) {
-                    event.addRepositorySource(packConsumer -> packConsumer.accept(configPack));
-                    Studbook.LOGGER.info("[Studbook]: Successfully registered Studbook default datapack.");
-                }
+                event.addRepositorySource((packConsumer, packConstructor) -> {
+                    Pack configPack = Pack.create(
+                            packId,
+                            false,
+                            () -> new PathResourcePack(packId, DATAPACK_DIR),
+                            packConstructor,
+                            Pack.Position.TOP,
+                            PackSource.BUILT_IN
+                    );
+
+                    if (configPack != null) {
+                        packConsumer.accept(configPack);
+                        Studbook.LOGGER.info("[Studbook]: Successfully registered Studbook default datapack.");
+                    }
+                });
 
             } catch (IOException e) {
                 Studbook.LOGGER.error("[Studbook] Couldn't create default datapack in /config/studbook folder. ", e);
