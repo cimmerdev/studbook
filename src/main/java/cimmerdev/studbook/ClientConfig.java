@@ -1,6 +1,8 @@
 package cimmerdev.studbook;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraftforge.common.ForgeConfigSpec;
 
 
@@ -9,19 +11,19 @@ public class ClientConfig {
         NONE {
             @Override
             public Component getBirthTimeFormat(long birthTimeWorld, long gameTime, String baseKey) {
-                return Component.empty();
+                return new TextComponent("");
             }
         },
         DAYS_SINCE {
             @Override
             public Component getBirthTimeFormat(long birthTimeWorld, long gameTime, String baseKey) {
-                return Component.translatable(baseKey + ".days_since", (int) birthTimeWorld/24000L);
+                return new TranslatableComponent(baseKey + ".days_since", (int) birthTimeWorld/24000L);
             }
         },
         DAYS_AGO {
             @Override
             public Component getBirthTimeFormat(long birthTimeWorld, long gameTime,String baseKey) {
-                return Component.translatable(baseKey + ".days_ago", (int) (gameTime - birthTimeWorld)/24000L);
+                return new TranslatableComponent(baseKey + ".days_ago", (int) (gameTime - birthTimeWorld)/24000L);
             }
         };
         public abstract Component getBirthTimeFormat(long birthTimeWorld, long gameTime, String baseKey);
@@ -66,6 +68,6 @@ public class ClientConfig {
     public static Component getDeathTimeFormat(long deathTimeWorld, long gameTime) {
         return deathTimeWorld >= 0
                 ? Gui.deathTimeDisplaySetting.get().getBirthTimeFormat(deathTimeWorld, gameTime, "studbook.gui.sidepanel.death")
-                : Component.empty();
+                : new TextComponent("");
     }
 }
