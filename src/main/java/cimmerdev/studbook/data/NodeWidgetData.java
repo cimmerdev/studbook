@@ -75,7 +75,7 @@ public class NodeWidgetData {
         if (mc.level == null || entityType == null || entityTag == null) {
             return null;
         }
-        Optional<EntityType<?>> typeOpt = Optional.ofNullable(ForgeRegistries.ENTITY_TYPES.getValue(entityType));
+        Optional<EntityType<?>> typeOpt = Optional.ofNullable(ForgeRegistries.ENTITIES.getValue(entityType));
         if (typeOpt.isPresent()) {
             Entity entity = typeOpt.get().create(mc.level);
 
