@@ -104,8 +104,8 @@ public class NodeWidgetData {
                 cachedEntity.yBodyRot = 0.0F;
                 cachedEntity.yBodyRotO = 0.0F;
                 cachedEntity.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
-                cachedEntity.walkAnimation.setSpeed(0.0F);
-                cachedEntity.walkAnimation.position(0.0F);
+                cachedEntity.setSpeed(0.0F);
+                cachedEntity.animationPosition = 0.0F;
                 cachedEntity.setPose(net.minecraft.world.entity.Pose.STANDING);
                 cachedEntity.swingTime = 0;
                 cachedEntity.stopUsingItem();
