@@ -1,6 +1,7 @@
 package cimmerdev.studbook.gui;
 
 import cimmerdev.studbook.data.NodeWidgetData;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
@@ -10,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
+
 import static cimmerdev.studbook.gui.LineageScreen.*;
 
 public class LineageNodeWidget extends AbstractWidget {
@@ -44,7 +46,7 @@ public class LineageNodeWidget extends AbstractWidget {
     }
 
     @Override
-    protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(PoseStack graphics, int mouseX, int mouseY, float partialTick) {
 
         int textureU = 0;
         int textureV = 154;
@@ -55,7 +57,7 @@ public class LineageNodeWidget extends AbstractWidget {
          //node texture
         graphics.blitNineSliced(
                 ADVANCEMENT_WIDGETS,
-                this.getX(), this.getY(),
+                this.x, this.y,
                 this.width, this.height,
                 cornerSize,
                 textureSize, textureSize,
@@ -64,7 +66,7 @@ public class LineageNodeWidget extends AbstractWidget {
         // square for preview mesh
         graphics.blitNineSliced(
                 ADVANCEMENT_WIDGETS,
-                this.getX() + PADDING, this.getY() + PADDING,
+                this.x + PADDING, this.y + PADDING,
                 this.width/3 - PADDING*2, this.width/3 - PADDING*2,
                 cornerSize,
                 textureSize, textureSize,
@@ -73,13 +75,13 @@ public class LineageNodeWidget extends AbstractWidget {
         graphics.setColor(1.f, 1.f, 1.f, 1.f);
 
         textWidget.render(graphics, mouseX, mouseY, partialTick);
-        InventoryScreen.renderEntityInInventory(graphics, this.getX() + this.width/3/2, this.getY() + this.height - PADDING*2 - PADDING/2, 20, DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
+        InventoryScreen.renderEntityInInventory(graphics, this.x + this.width/3/2, this.y + this.height - PADDING*2 - PADDING/2, 20, DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
 
         // Hover outline
         int borderColor = this.isHoveredOrFocused() ? 0xFFFFFFFF : 0x00A0A0A0;
         graphics.renderOutline(getX(), getY(), this.width, this.height, borderColor);
 
-        graphics.pose().pushPose();
+        graphics.pushPose();
         graphics.pose().scale(2.0f, 2.0f, 1.0f);
         iconsWidget.render(graphics, mouseX, mouseY, partialTick);
         graphics.pose().popPose();
@@ -90,7 +92,7 @@ public class LineageNodeWidget extends AbstractWidget {
     }
 
     @Override
-    protected void updateWidgetNarration(@NotNull NarrationElementOutput narrationOutput) {
+    public void updateNarration(@NotNull NarrationElementOutput narrationOutput) {
         this.defaultButtonNarrationText(narrationOutput);
     }
 }

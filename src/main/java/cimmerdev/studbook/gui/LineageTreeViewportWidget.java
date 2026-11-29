@@ -2,10 +2,12 @@ package cimmerdev.studbook.gui;
 
 import cimmerdev.studbook.Studbook;
 import cimmerdev.studbook.data.NodeWidgetData;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import cimmerdev.studbook.util.Color;
 import com.mojang.logging.LogUtils;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -14,8 +16,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Math;
-import org.joml.Matrix4f;
+import net.minecraft.util.Mth;
+import com.mojang.math.Matrix4f;
 
 import java.util.*;
 
@@ -52,30 +54,31 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     }
 
     @Override
-    protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
 
-        graphics.setColor(0.5f, 0.5f, 0.5f, 1.0f);
-        graphics.blit(
-                BACKGROUND_TEXTURE,
-                this.getX(), this.getY(),
+        RenderSystem.setShaderColor(0.5f, 0.5f, 0.5f, 1.0f);
+        this.blit(
+                poseStack,
+                this.x, this.y,
                 this.width, this.height,
                 (offsetX) * -1, (offsetY) * -1,
                 this.width, this.height,
-                16, 16
+                16, 16,
+                BACKGROUND_TEXTURE
         );
-        graphics.setColor(1.0f, 1.0f, 1.0f, 1.0f);
+        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
 
-        graphics.enableScissor(getX(), getY(), getX() + getWidth(), getY() + getHeight());
-        graphics.pose().pushPose();
-        graphics.pose().translate(getX() + offsetX, getY() + offsetY, 0);
-        graphics.pose().scale(zoomScale, zoomScale, 1.0f);
-        int transformedMouseX = (int) ((mouseX - getX() - offsetX) / zoomScale);
-        int transformedMouseY = (int) ((mouseY - getY() - offsetY) / zoomScale);
+        RenderSystem.enableScissor(this.x, this.y, this.x + getWidth(), this.y + getHeight());
+        poseStack.pushPose();
+        poseStack.translate(this.x + offsetX, this.y + offsetY, 0);
+        poseStack.scale(zoomScale, zoomScale, 1.0f);
+        int transformedMouseX = (int) ((mouseX - this.x - offsetX) / zoomScale);
+        int transformedMouseY = (int) ((mouseY - this.y - offsetY) / zoomScale);
         boolean mouseInViewport = this.isHoveredOrFocused();
 
         visibleNodes.clear();
         for(Map.Entry<UUID, LineageNodeWidget> entry : nodes.entrySet()) {
-            if (isNodeVisible(entry.getValue(), this.getX(), this.getY(), this.getWidth(), this.getHeight())) {
+            if (isNodeVisible(entry.getValue(), this.x, this.y, this.getWidth(), this.getHeight())) {
                 visibleNodes.add(entry.getKey());
 
                 //draw lines between parents and children
@@ -83,27 +86,27 @@ public class LineageTreeViewportWidget extends AbstractWidget {
                 UUID parentBId = entry.getValue().data.parentB;
                 if (entry.getKey() != selectedNode)
                 {
-                    drawLinesBetweenParentsAndChild(graphics, parentAId, parentBId, entry.getValue(), LINE_COLOR_DEFAULT);
+                    drawLinesBetweenParentsAndChild(poseStack, parentAId, parentBId, entry.getValue(), LINE_COLOR_DEFAULT);
                 }
                 //draw children lines as well even if they're not visible
                 for (UUID uuid : entry.getValue().data.children) {
-                    if (nodes.get(uuid) != null) drawLinesBetweenParentsAndChild(graphics, nodes.get(uuid).data.parentA, nodes.get(uuid).data.parentB, nodes.get(uuid), LINE_COLOR_DEFAULT);
+                    if (nodes.get(uuid) != null) drawLinesBetweenParentsAndChild(poseStack, nodes.get(uuid).data.parentA, nodes.get(uuid).data.parentB, nodes.get(uuid), LINE_COLOR_DEFAULT);
                     else Studbook.LOGGER.warn("[Studbook] Error accessing record data for child entity({}) of parent entity({}) on client.", uuid, entry.getKey());
                 }
             }
         }
         //draw selected node's connection separately to make sure it's always on top
-        drawLinesBetweenParentsAndChild(graphics, nodes.get(selectedNode).data.parentA, nodes.get(selectedNode).data.parentB, nodes.get(selectedNode), LINE_COLOR_SELECTED);
+        drawLinesBetweenParentsAndChild(poseStack, nodes.get(selectedNode).data.parentA, nodes.get(selectedNode).data.parentB, nodes.get(selectedNode), LINE_COLOR_SELECTED);
 
         for(UUID id : visibleNodes) {
-            nodes.get(id).render(graphics,
+            nodes.get(id).render(poseStack,
                     mouseInViewport ? transformedMouseX : -9999,
                     mouseInViewport ? transformedMouseY : -9999,
                     partialTick
             );
         }
-        graphics.pose().popPose();
-        graphics.disableScissor();
+        poseStack.popPose();
+        RenderSystem.disableScissor();
     }
 
     @Override
@@ -176,12 +179,12 @@ public class LineageTreeViewportWidget extends AbstractWidget {
 
     public void centerOnNode(UUID uuid) {
         LineageNodeWidget targetNode = nodes.get(uuid);
-        float viewportCenterX = this.getX() + (this.width / 2f);
-        float viewportCenterY = this.getY() + (this.height / 2f);
+        float viewportCenterX = this.x + (this.width / 2f);
+        float viewportCenterY = this.y + (this.height / 2f);
         float nodeCenterX = targetNode.getX() + (targetNode.getWidth() / 2f);
         float nodeCenterY = targetNode.getY() + (targetNode.getHeight() / 2f);
-        this.offsetX = viewportCenterX - this.getX() - (nodeCenterX * zoomScale);
-        this.offsetY = viewportCenterY - this.getY() - (nodeCenterY * zoomScale);
+        this.offsetX = viewportCenterX - this.x - (nodeCenterX * zoomScale);
+        this.offsetY = viewportCenterY - this.y - (nodeCenterY * zoomScale);
     }
 
     public void drawLinesBetweenParentsAndChild(GuiGraphics graphics, UUID parentAId, UUID parentBId, LineageNodeWidget child, int lineColor)
@@ -223,7 +226,7 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     }
 
     private void drawLineFromAtoB(GuiGraphics graphics, Matrix4f matrix, int nodeAX, int nodeAY, int nodeBX, int nodeBY, float halfLineWidth, Color color) {
-        VertexConsumer buffer = graphics.bufferSource().getBuffer(RenderType.gui());
+        VertexConsumer buffer = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(RenderType.gui());
         int nodeMidY = nodeAY + (nodeBY - nodeAY) / 2;
         drawInternalQuad(buffer, matrix, nodeAX - halfLineWidth, nodeAY, nodeAX + halfLineWidth, nodeMidY, color.r, color.g, color.b, color.a);
         float minX = Math.min(nodeAX, nodeBX) - halfLineWidth;
@@ -235,7 +238,7 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     }
 
     private void drawLineFromAtoB(GuiGraphics graphics, Matrix4f matrix, int nodeAX, int nodeAY, int nodeBX, int nodeBY, int nodeMidY, float halfLineWidth, Color color) {
-        VertexConsumer buffer = graphics.bufferSource().getBuffer(RenderType.gui());
+        VertexConsumer buffer = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(RenderType.gui());
         drawInternalQuad(buffer, matrix, nodeAX - halfLineWidth, nodeAY, nodeAX + halfLineWidth, nodeMidY, color.r, color.g, color.b, color.a);
         float minX = Math.min(nodeAX, nodeBX) - halfLineWidth;
         float maxX = Math.max(nodeAX, nodeBX) + halfLineWidth;
@@ -254,7 +257,7 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     }
 
     @Override
-    protected void updateWidgetNarration(@NotNull NarrationElementOutput narrationOutput) {
+    public void updateNarration(NarrationElementOutput narrationOutput) {
         this.defaultButtonNarrationText(narrationOutput);
     }
 }

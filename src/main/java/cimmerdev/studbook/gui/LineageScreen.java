@@ -78,7 +78,7 @@ public class LineageScreen extends Screen {
             super.render(guiGraphics, mouseX, mouseY, partialTick);
 
             if (isMouseOver(mouseX, mouseY)) {
-                int relativeX = mouseX - this.getX();
+                int relativeX = mouseX - this.x;
                 Style hoveredStyle = this.getFont().getSplitter().componentStyleAtWidth(this.getMessage(), relativeX);
                 if(hoveredStyle != null && hoveredStyle.getHoverEvent() != null) {
                     guiGraphics.renderComponentHoverEffect(this.getFont(), hoveredStyle, mouseX, mouseY);
@@ -88,8 +88,8 @@ public class LineageScreen extends Screen {
 
         @Override
         public boolean isMouseOver(double mouseX, double mouseY) {
-            return mouseX >= (double)this.getX() && mouseX < (double)(this.getX() + getWidth())
-                    && mouseY >= (double)this.getY() && mouseY < (double)(this.getY() + getHeight());
+            return mouseX >= (double)this.x && mouseX < (double)(this.x + getWidth())
+                    && mouseY >= (double)this.y && mouseY < (double)(this.y + getHeight());
         }
     };
 
