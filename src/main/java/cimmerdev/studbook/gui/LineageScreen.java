@@ -98,7 +98,8 @@ public class LineageScreen extends Screen {
         viewportY = Math.round((((this.height - viewportHeight)/2)) / viewportScale);
         int viewportXInner = (int) ((viewportX * viewportScale) + WINDOW_INSIDE_X * viewportScale);
         int viewportYInner = (int) ((viewportY * viewportScale) + WINDOW_INSIDE_Y * viewportScale);
-        viewport.setPosition(viewportXInner, viewportYInner);
+        viewport.x = viewportXInner;
+        viewport.y = viewportYInner;
         viewport.setWidth((int) (WINDOW_INSIDE_WIDTH * viewportScale));
         viewport.setHeight((int) (WINDOW_INSIDE_HEIGHT * viewportScale));
         addRenderableWidget(viewport);
