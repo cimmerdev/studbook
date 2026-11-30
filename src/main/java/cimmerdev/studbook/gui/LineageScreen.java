@@ -14,6 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextComponent;
@@ -120,24 +121,26 @@ public class LineageScreen extends Screen {
     }
 
     @Override
-    public void render(@NotNull PoseStack PoseStack, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
 
-        this.renderBackground(PoseStack);
-        super.render(PoseStack, mouseX, mouseY, partialTick);
+        this.renderBackground(poseStack);
+        super.render(poseStack, mouseX, mouseY, partialTick);
 
         // lineage tree viewport
-        viewport.render(PoseStack, mouseX, mouseY, partialTick);
-        PoseStack.pushPose();
-        PoseStack.scale(viewportScale, viewportScale, 1.f);
+        viewport.render(poseStack, mouseX, mouseY, partialTick);
+        poseStack.pushPose();
+        poseStack.scale(viewportScale, viewportScale, 1.f);
         RenderSystem.enableBlend();
-        PoseStack.blit(ADVANCEMENT_WINDOW, viewportX, viewportY, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
-        PoseStack.drawString(font, new TranslatableComponent("studbook.gui.viewport.title") , (viewportX + WINDOW_TITLE_X), (viewportY + WINDOW_TITLE_Y), 4210752, false);
-        PoseStack.popPose();
+        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+        RenderSystem.setShaderTexture(0, ADVANCEMENT_WIDGETS);
+        blit(poseStack, viewportX, viewportY, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
+        drawString(poseStack, font, new TranslatableComponent("studbook.gui.viewport.title") , (viewportX + WINDOW_TITLE_X), (viewportY + WINDOW_TITLE_Y), 4210752);
+        poseStack.popPose();
 
         // side panel texture 252x140 px
-        PoseStack.setColor(0.75f, 0.75f, 0.75f, 1.f);
+        RenderSystem.setShaderColor(0.75f, 0.75f, 0.75f, 1.f);
         int widthSidePanel = this.width > 360 ? 180 : viewportWidth;
-        PoseStack.blitNineSliced(
+        poseStack.blitNineSliced(
                 ADVANCEMENT_WIDGETS,
                 (int) ((this.width/4 - widthSidePanel/2) / viewportScale), (int) ((this.height/2) + FONT_LINE_HEIGHT*4),
                 widthSidePanel, viewportHeight/2,
@@ -145,14 +148,14 @@ public class LineageScreen extends Screen {
                 26, 26,
                 0, 154
         );
-        PoseStack.setColor(1.f, 1.f, 1.f, 1.f);
+        RenderSystem.setShaderColor(1.f, 1.f, 1.f, 1.f);
 
-        scrollBox.render(PoseStack, mouseX, mouseY, partialTick);
+        scrollBox.render(poseStack, mouseX, mouseY, partialTick);
 
-        InventoryScreen.renderEntityInInventory(PoseStack, this.width/4, (this.height/2) - PADDING - FONT_LINE_HEIGHT*2, 30, DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
+        InventoryScreen.renderEntityInInventory(poseStack, this.width/4, (this.height/2) - PADDING - FONT_LINE_HEIGHT*2, 30, DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
 
-        targetNodeText.render(PoseStack, mouseX, mouseY, partialTick);
-        statusNodeText.renderWithHoverEffect(PoseStack, mouseX, mouseY, partialTick, this);
+        targetNodeText.render(poseStack, mouseX, mouseY, partialTick);
+        statusNodeText.renderWithHoverEffect(poseStack, mouseX, mouseY, partialTick, this);
     }
 
     @Override
