@@ -1,0 +1,67 @@
+package cimmerdev.studbook.gui;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.MultiLineLabel;
+import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.network.chat.Component;
+import org.jetbrains.annotations.NotNull;
+
+public class MultiLineTextWidget extends AbstractWidget {
+    private MultiLineLabel label;
+    private Font font;
+    private int color;
+    private int maxWidth;
+    private boolean isCentered;
+
+    public MultiLineTextWidget(Component message, Font font) {
+        this(0, 0, font.width(message), message, font, 0xFFFFFF);
+    }
+
+    public MultiLineTextWidget(int x, int y, int width, Component message, Font font, int color) {
+        super(x, y, width, 0, message);
+        this.font = font;
+        this.color = color;
+        this.maxWidth = width;
+        this.isCentered = false;
+        this.label = MultiLineLabel.create(font, message, width);
+        this.height = this.label.getLineCount() * font.lineHeight;
+    }
+
+    public Font getFont() { return font; }
+
+    public void setMaxWidth(int maxWidth) {
+        this.maxWidth = maxWidth;
+    }
+
+    public void setCentered(boolean centered) {
+        isCentered = centered;
+    }
+
+    public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    @Override
+    public void setMessage(Component message) {
+        super.setMessage(message);
+        label = MultiLineLabel.create(font, message, maxWidth);
+    }
+
+    @Override
+    public void renderButton(@NotNull PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
+        if(isCentered) {
+            int finalWidth = Math.min(font.width(getMessage()), maxWidth);
+            label.renderCentered(poseStack, x + (finalWidth/2), y, font.lineHeight, color);
+        }
+        else label.renderLeftAligned(poseStack, x, y, font.lineHeight, color);
+
+    }
+
+    @Override
+    public void updateNarration(@NotNull NarrationElementOutput narration) {
+        this.defaultButtonNarrationText(narration);
+    }
+}
