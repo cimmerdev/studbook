@@ -6,6 +6,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.MultiLineLabel;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import org.jetbrains.annotations.NotNull;
 
 public class MultiLineTextWidget extends AbstractWidget {
@@ -58,6 +59,18 @@ public class MultiLineTextWidget extends AbstractWidget {
         }
         else label.renderLeftAligned(poseStack, x, y, font.lineHeight, color);
 
+    }
+
+    public void renderWithHoverEffect(@NotNull PoseStack poseStack, int mouseX, int mouseY, float partialTick, LineageScreen screen) {
+        super.render(poseStack, mouseX, mouseY, partialTick);
+
+        if (isMouseOver(mouseX, mouseY)) {
+            int relativeX = mouseX - this.x;
+            Style hoveredStyle = this.getFont().getSplitter().componentStyleAtWidth(this.getMessage(), relativeX);
+            if(hoveredStyle != null && hoveredStyle.getHoverEvent() != null) {
+                screen.renderHoverEffect(poseStack, hoveredStyle, mouseX, mouseY);
+            }
+        }
     }
 
     @Override

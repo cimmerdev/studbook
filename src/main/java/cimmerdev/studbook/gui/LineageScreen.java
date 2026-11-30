@@ -12,7 +12,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import cimmerdev.studbook.gui.MultiLineTextWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
@@ -22,7 +21,6 @@ import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Quaternionf;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
@@ -73,19 +71,6 @@ public class LineageScreen extends Screen {
 
     MultiLineTextWidget targetNodeText = new MultiLineTextWidget(getNarrationMessage(), Minecraft.getInstance().font);
     MultiLineTextWidget statusNodeText = new MultiLineTextWidget(getNarrationMessage(), Minecraft.getInstance().font) {
-        @Override
-        public void render(@NotNull PoseStack PoseStack, int mouseX, int mouseY, float partialTick) {
-            super.render(PoseStack, mouseX, mouseY, partialTick);
-
-            if (isMouseOver(mouseX, mouseY)) {
-                int relativeX = mouseX - this.x;
-                Style hoveredStyle = this.getFont().getSplitter().componentStyleAtWidth(this.getMessage(), relativeX);
-                if(hoveredStyle != null && hoveredStyle.getHoverEvent() != null) {
-                    PoseStack.renderComponentHoverEffect(this.getFont(), hoveredStyle, mouseX, mouseY);
-                }
-            }
-        }
-
         @Override
         public boolean isMouseOver(double mouseX, double mouseY) {
             return mouseX >= (double)this.x && mouseX < (double)(this.x + getWidth())
@@ -166,7 +151,7 @@ public class LineageScreen extends Screen {
         InventoryScreen.renderEntityInInventory(PoseStack, this.width/4, (this.height/2) - PADDING - FONT_LINE_HEIGHT*2, 30, DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
 
         targetNodeText.render(PoseStack, mouseX, mouseY, partialTick);
-        statusNodeText.render(PoseStack, mouseX, mouseY, partialTick);
+        statusNodeText.renderWithHoverEffect(PoseStack, mouseX, mouseY, partialTick, this);
     }
 
     @Override
@@ -248,5 +233,9 @@ public class LineageScreen extends Screen {
         }
         scrollBox.updateEntryList(newList);
         entityToRender = nodeData.getOrCreateClientEntity();
+    }
+
+    public void renderHoverEffect(PoseStack poseStack, Style style, int mouseX, int mouseY) {
+        this.renderComponentHoverEffect(poseStack, style, mouseX, mouseY);
     }
 }
