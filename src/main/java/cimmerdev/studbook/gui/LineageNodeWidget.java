@@ -2,7 +2,6 @@ package cimmerdev.studbook.gui;
 
 import cimmerdev.studbook.data.NodeWidgetData;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;

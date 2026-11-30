@@ -1,6 +1,6 @@
 package cimmerdev.studbook.gui;
 
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -22,8 +22,8 @@ public class EntityInfoEntry {
                 .append(value);
     }
 
-    public void render(GuiGraphics guiGraphics, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean isMouseOver) {
-        guiGraphics.drawString(FONT, displayText, left + ENTRIES_PADDING, top, 0xFFFFFF, false);
+    public void render(PoseStack PoseStack, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean isMouseOver) {
+        FONT.draw(PoseStack, displayText, left + ENTRIES_PADDING, top, 0xFFFFFF);
     }
 
     public final int GetHeight()

@@ -2,13 +2,14 @@ package cimmerdev.studbook.gui;
 
 import cimmerdev.studbook.Studbook;
 import cimmerdev.studbook.data.NodeWidgetData;
+import cimmerdev.studbook.util.GuiRenderTypes;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import cimmerdev.studbook.util.Color;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.PoseStack;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.renderer.RenderType;
@@ -187,7 +188,7 @@ public class LineageTreeViewportWidget extends AbstractWidget {
         this.offsetY = viewportCenterY - this.y - (nodeCenterY * zoomScale);
     }
 
-    public void drawLinesBetweenParentsAndChild(GuiGraphics graphics, UUID parentAId, UUID parentBId, LineageNodeWidget child, int lineColor)
+    public void drawLinesBetweenParentsAndChild(PoseStack graphics, UUID parentAId, UUID parentBId, LineageNodeWidget child, int lineColor)
     {
         if(parentAId != null) {
             LineageNodeWidget parentA = nodes.get(parentAId);
@@ -208,7 +209,7 @@ public class LineageTreeViewportWidget extends AbstractWidget {
         }
     }
 
-    public void drawLineBetweenNodes(GuiGraphics graphics, LineageNodeWidget nodeParent, LineageNodeWidget nodeChild, float lineWidth, Color color) {
+    public void drawLineBetweenNodes(PoseStack poseStack, LineageNodeWidget nodeParent, LineageNodeWidget nodeChild, float lineWidth, Color color) {
 
         // nodeA implied to be above nodeB
         int nodeAX = nodeParent.getX() + nodeParent.getWidth() / 2;
@@ -217,16 +218,15 @@ public class LineageTreeViewportWidget extends AbstractWidget {
         int nodeBY = nodeChild.getY() + nodeChild.getHeight() / 2;
         int nodeMidY = nodeBY - (LineageScreen.NODE_HEIGHT + LineageScreen.NODE_PADDING);
 
-        PoseStack pose = graphics.pose();
-        Matrix4f matrix = pose.last().pose();
+        Matrix4f matrix = poseStack.last().pose();
 
-        drawLineFromAtoB(graphics, matrix, nodeAX, nodeAY, nodeBX, nodeBY, nodeMidY, lineWidth, color);
+        drawLineFromAtoB(poseStack, matrix, nodeAX, nodeAY, nodeBX, nodeBY, nodeMidY, lineWidth, color);
 
         graphics.flush();
     }
 
-    private void drawLineFromAtoB(GuiGraphics graphics, Matrix4f matrix, int nodeAX, int nodeAY, int nodeBX, int nodeBY, float halfLineWidth, Color color) {
         VertexConsumer buffer = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(RenderType.gui());
+    private void drawLineFromAtoB(PoseStack graphics, Matrix4f matrix, int nodeAX, int nodeAY, int nodeBX, int nodeBY, float halfLineWidth, Color color) {
         int nodeMidY = nodeAY + (nodeBY - nodeAY) / 2;
         drawInternalQuad(buffer, matrix, nodeAX - halfLineWidth, nodeAY, nodeAX + halfLineWidth, nodeMidY, color.r, color.g, color.b, color.a);
         float minX = Math.min(nodeAX, nodeBX) - halfLineWidth;
@@ -237,8 +237,8 @@ public class LineageTreeViewportWidget extends AbstractWidget {
         drawInternalQuad(buffer, matrix, nodeBX - halfLineWidth, nodeMidY, nodeBX + halfLineWidth, nodeBY, color.r, color.g, color.b, color.a);
     }
 
-    private void drawLineFromAtoB(GuiGraphics graphics, Matrix4f matrix, int nodeAX, int nodeAY, int nodeBX, int nodeBY, int nodeMidY, float halfLineWidth, Color color) {
         VertexConsumer buffer = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(RenderType.gui());
+    private void drawLineFromAtoB(PoseStack graphics, Matrix4f matrix, int nodeAX, int nodeAY, int nodeBX, int nodeBY, int nodeMidY, float halfLineWidth, Color color) {
         drawInternalQuad(buffer, matrix, nodeAX - halfLineWidth, nodeAY, nodeAX + halfLineWidth, nodeMidY, color.r, color.g, color.b, color.a);
         float minX = Math.min(nodeAX, nodeBX) - halfLineWidth;
         float maxX = Math.max(nodeAX, nodeBX) + halfLineWidth;

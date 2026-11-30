@@ -1,10 +1,10 @@
 package cimmerdev.studbook.gui;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraftforge.client.gui.widget.ScrollPanel;
+import net.minecraftforge.client.gui.ScrollPanel;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -32,21 +32,21 @@ public class EntityInfoScrollPanel extends ScrollPanel {
     }
 
     @Override
-    protected void drawPanel(GuiGraphics guiGraphics, int entryRight, int relativeY, Tesselator tess, int mouseX, int mouseY) {
+    protected void drawPanel(PoseStack PoseStack, int entryRight, int relativeY, Tesselator tess, int mouseX, int mouseY) {
         if(getContentHeight() < this.height) scrollDistance = 0;
         int currentY = (int) (this.top + ENTRIES_PADDING - scrollDistance); //a bit of padding
         for (EntityInfoEntry entry : entries)
         {
             if (currentY + entry.GetHeight() >= this.top && currentY <= this.bottom)
             {
-                entry.render(guiGraphics, 1, currentY, left, width, height, mouseX, mouseY, false);
+                entry.render(PoseStack, 1, currentY, left, width, height, mouseX, mouseY, false);
             }
             currentY +=entry.GetHeight();
         }
     }
 
     @Override
-    protected void drawBackground(GuiGraphics graphics, Tesselator tess, float partialTick) {
+    protected void drawBackground(PoseStack graphics, Tesselator tess, float partialTick) {
         return;
     }
 

@@ -13,7 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.PoseStack;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -74,14 +74,14 @@ public class LineageScreen extends Screen {
     MultiLineTextWidget targetNodeText = new MultiLineTextWidget(getNarrationMessage(), Minecraft.getInstance().font);
     MultiLineTextWidget statusNodeText = new MultiLineTextWidget(getNarrationMessage(), Minecraft.getInstance().font) {
         @Override
-        public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-            super.render(guiGraphics, mouseX, mouseY, partialTick);
+        public void render(@NotNull PoseStack PoseStack, int mouseX, int mouseY, float partialTick) {
+            super.render(PoseStack, mouseX, mouseY, partialTick);
 
             if (isMouseOver(mouseX, mouseY)) {
                 int relativeX = mouseX - this.x;
                 Style hoveredStyle = this.getFont().getSplitter().componentStyleAtWidth(this.getMessage(), relativeX);
                 if(hoveredStyle != null && hoveredStyle.getHoverEvent() != null) {
-                    guiGraphics.renderComponentHoverEffect(this.getFont(), hoveredStyle, mouseX, mouseY);
+                    PoseStack.renderComponentHoverEffect(this.getFont(), hoveredStyle, mouseX, mouseY);
                 }
             }
         }
@@ -134,24 +134,24 @@ public class LineageScreen extends Screen {
     }
 
     @Override
-    public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull PoseStack PoseStack, int mouseX, int mouseY, float partialTick) {
 
-        this.renderBackground(guiGraphics);
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
+        this.renderBackground(PoseStack);
+        super.render(PoseStack, mouseX, mouseY, partialTick);
 
         // lineage tree viewport
-        viewport.render(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.pose().pushPose();
-        guiGraphics.pose().scale(viewportScale, viewportScale, 1.f);
+        viewport.render(PoseStack, mouseX, mouseY, partialTick);
+        PoseStack.pose().pushPose();
+        PoseStack.pose().scale(viewportScale, viewportScale, 1.f);
         RenderSystem.enableBlend();
-        guiGraphics.blit(ADVANCEMENT_WINDOW, viewportX, viewportY, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
-        guiGraphics.drawString(font, new TranslatableComponent("studbook.gui.viewport.title") , (viewportX + WINDOW_TITLE_X), (viewportY + WINDOW_TITLE_Y), 4210752, false);
-        guiGraphics.pose().popPose();
+        PoseStack.blit(ADVANCEMENT_WINDOW, viewportX, viewportY, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
+        PoseStack.drawString(font, new TranslatableComponent("studbook.gui.viewport.title") , (viewportX + WINDOW_TITLE_X), (viewportY + WINDOW_TITLE_Y), 4210752, false);
+        PoseStack.pose().popPose();
 
         // side panel texture 252x140 px
-        guiGraphics.setColor(0.75f, 0.75f, 0.75f, 1.f);
+        PoseStack.setColor(0.75f, 0.75f, 0.75f, 1.f);
         int widthSidePanel = this.width > 360 ? 180 : viewportWidth;
-        guiGraphics.blitNineSliced(
+        PoseStack.blitNineSliced(
                 ADVANCEMENT_WIDGETS,
                 (int) ((this.width/4 - widthSidePanel/2) / viewportScale), (int) ((this.height/2) + FONT_LINE_HEIGHT*4),
                 widthSidePanel, viewportHeight/2,
@@ -159,14 +159,14 @@ public class LineageScreen extends Screen {
                 26, 26,
                 0, 154
         );
-        guiGraphics.setColor(1.f, 1.f, 1.f, 1.f);
+        PoseStack.setColor(1.f, 1.f, 1.f, 1.f);
 
-        scrollBox.render(guiGraphics, mouseX, mouseY, partialTick);
+        scrollBox.render(PoseStack, mouseX, mouseY, partialTick);
 
-        InventoryScreen.renderEntityInInventory(guiGraphics, this.width/4, (this.height/2) - PADDING - FONT_LINE_HEIGHT*2, 30, DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
+        InventoryScreen.renderEntityInInventory(PoseStack, this.width/4, (this.height/2) - PADDING - FONT_LINE_HEIGHT*2, 30, DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
 
-        targetNodeText.render(guiGraphics, mouseX, mouseY, partialTick);
-        statusNodeText.render(guiGraphics, mouseX, mouseY, partialTick);
+        targetNodeText.render(PoseStack, mouseX, mouseY, partialTick);
+        statusNodeText.render(PoseStack, mouseX, mouseY, partialTick);
     }
 
     @Override
