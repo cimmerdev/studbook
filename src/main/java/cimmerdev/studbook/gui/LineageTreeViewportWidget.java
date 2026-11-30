@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.resources.ResourceLocation;
 import com.mojang.math.Matrix4f;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
@@ -50,7 +51,7 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     }
 
     @Override
-    public void render(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
 
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(0.5f, 0.5f, 0.5f, 1.0f);
@@ -252,7 +253,7 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     }
 
     @Override
-    public void updateNarration(NarrationElementOutput narrationOutput) {
+    public void updateNarration(@NotNull NarrationElementOutput narrationOutput) {
         this.defaultButtonNarrationText(narrationOutput);
     }
 }
