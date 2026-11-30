@@ -127,12 +127,12 @@ public class LineageScreen extends Screen {
 
         // lineage tree viewport
         viewport.render(PoseStack, mouseX, mouseY, partialTick);
-        PoseStack.pose().pushPose();
-        PoseStack.pose().scale(viewportScale, viewportScale, 1.f);
+        PoseStack.pushPose();
+        PoseStack.scale(viewportScale, viewportScale, 1.f);
         RenderSystem.enableBlend();
         PoseStack.blit(ADVANCEMENT_WINDOW, viewportX, viewportY, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
         PoseStack.drawString(font, new TranslatableComponent("studbook.gui.viewport.title") , (viewportX + WINDOW_TITLE_X), (viewportY + WINDOW_TITLE_Y), 4210752, false);
-        PoseStack.pose().popPose();
+        PoseStack.popPose();
 
         // side panel texture 252x140 px
         PoseStack.setColor(0.75f, 0.75f, 0.75f, 1.f);
