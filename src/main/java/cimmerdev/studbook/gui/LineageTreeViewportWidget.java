@@ -7,17 +7,12 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import cimmerdev.studbook.util.Color;
-import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.PoseStack;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.resources.ResourceLocation;
-import org.jetbrains.annotations.NotNull;
-import net.minecraft.util.Mth;
 import com.mojang.math.Matrix4f;
 
 import java.util.*;
@@ -57,15 +52,15 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     @Override
     public void render(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
 
+        RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(0.5f, 0.5f, 0.5f, 1.0f);
-        this.blit(
+        RenderSystem.setShaderTexture(0, BACKGROUND_TEXTURE);
+        blit(
                 poseStack,
                 this.x, this.y,
-                this.width, this.height,
                 (offsetX) * -1, (offsetY) * -1,
                 this.width, this.height,
-                16, 16,
-                BACKGROUND_TEXTURE
+                16, 16
         );
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
 
