@@ -128,8 +128,8 @@ public class LineageTreeViewportWidget extends AbstractWidget {
             this.zoomScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, this.zoomScale + ((float)delta * 0.1f)));
 
             double zoomFactor = this.zoomScale / oldZoom;
-            double localMouseX = mouseX - getX() - offsetX;
-            double localMouseY = mouseY - getY() - offsetY;
+            double localMouseX = mouseX - x - offsetX;
+            double localMouseY = mouseY - y - offsetY;
             this.offsetX = (float) (this.offsetX - (localMouseX * zoomFactor - localMouseX));
             this.offsetY = (float) (this.offsetY - (localMouseY * zoomFactor - localMouseY));
 
@@ -141,13 +141,13 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (this.isMouseOver(mouseX, mouseY)) {
-            double transformedMouseX = (mouseX - getX() - offsetX) / zoomScale;
-            double transformedMouseY = (mouseY - getY() - offsetY) / zoomScale;
+            double transformedMouseX = (mouseX - x - offsetX) / zoomScale;
+            double transformedMouseY = (mouseY - y - offsetY) / zoomScale;
 
             for (Map.Entry<UUID, LineageNodeWidget> entry : nodes.entrySet()) {
                 LineageNodeWidget node = entry.getValue();
-                if (transformedMouseX >= node.getX() && transformedMouseX < node.getX() + node.getWidth() &&
-                        transformedMouseY >= node.getY() && transformedMouseY < node.getY() + node.getHeight()) {
+                if (transformedMouseX >= node.x && transformedMouseX < node.x + node.getWidth() &&
+                        transformedMouseY >= node.y && transformedMouseY < node.y + node.getHeight()) {
                     selectNode(node.data.uuid);
                     return true;
                 }
@@ -165,8 +165,8 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     }
 
     private boolean isNodeVisible(LineageNodeWidget node, int viewX, int viewY, int viewWidth, int viewHeight) {
-        double nodeTrueX = node.getX() * zoomScale + getX() + offsetX;
-        double nodeTrueY = node.getY() * zoomScale + getY() + offsetY;
+        double nodeTrueX = node.x * zoomScale + x + offsetX;
+        double nodeTrueY = node.y * zoomScale + y + offsetY;
 
         double nodeTrueWidth = node.getWidth() * zoomScale;
         double nodeTrueHeight = node.getHeight() * zoomScale;
@@ -182,8 +182,8 @@ public class LineageTreeViewportWidget extends AbstractWidget {
         LineageNodeWidget targetNode = nodes.get(uuid);
         float viewportCenterX = this.x + (this.width / 2f);
         float viewportCenterY = this.y + (this.height / 2f);
-        float nodeCenterX = targetNode.getX() + (targetNode.getWidth() / 2f);
-        float nodeCenterY = targetNode.getY() + (targetNode.getHeight() / 2f);
+        float nodeCenterX = targetNode.x + (targetNode.getWidth() / 2f);
+        float nodeCenterY = targetNode.y + (targetNode.getHeight() / 2f);
         this.offsetX = viewportCenterX - this.x - (nodeCenterX * zoomScale);
         this.offsetY = viewportCenterY - this.y - (nodeCenterY * zoomScale);
     }
@@ -212,21 +212,21 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     public void drawLineBetweenNodes(PoseStack poseStack, LineageNodeWidget nodeParent, LineageNodeWidget nodeChild, float lineWidth, Color color) {
 
         // nodeA implied to be above nodeB
-        int nodeAX = nodeParent.getX() + nodeParent.getWidth() / 2;
-        int nodeAY = nodeParent.getY() + nodeParent.getHeight() / 2;
-        int nodeBX = nodeChild.getX() + nodeChild.getWidth() / 2;
-        int nodeBY = nodeChild.getY() + nodeChild.getHeight() / 2;
+        int nodeAX = nodeParent.x + nodeParent.getWidth() / 2;
+        int nodeAY = nodeParent.y + nodeParent.getHeight() / 2;
+        int nodeBX = nodeChild.x + nodeChild.getWidth() / 2;
+        int nodeBY = nodeChild.y + nodeChild.getHeight() / 2;
         int nodeMidY = nodeBY - (LineageScreen.NODE_HEIGHT + LineageScreen.NODE_PADDING);
 
         Matrix4f matrix = poseStack.last().pose();
 
         drawLineFromAtoB(poseStack, matrix, nodeAX, nodeAY, nodeBX, nodeBY, nodeMidY, lineWidth, color);
 
-        graphics.flush();
+        Minecraft.getInstance().renderBuffers().bufferSource().endBatch();
     }
 
-        VertexConsumer buffer = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(RenderType.gui());
     private void drawLineFromAtoB(PoseStack graphics, Matrix4f matrix, int nodeAX, int nodeAY, int nodeBX, int nodeBY, float halfLineWidth, Color color) {
+        VertexConsumer buffer = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(GuiRenderTypes.GUI);
         int nodeMidY = nodeAY + (nodeBY - nodeAY) / 2;
         drawInternalQuad(buffer, matrix, nodeAX - halfLineWidth, nodeAY, nodeAX + halfLineWidth, nodeMidY, color.r, color.g, color.b, color.a);
         float minX = Math.min(nodeAX, nodeBX) - halfLineWidth;
@@ -237,8 +237,8 @@ public class LineageTreeViewportWidget extends AbstractWidget {
         drawInternalQuad(buffer, matrix, nodeBX - halfLineWidth, nodeMidY, nodeBX + halfLineWidth, nodeBY, color.r, color.g, color.b, color.a);
     }
 
-        VertexConsumer buffer = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(RenderType.gui());
     private void drawLineFromAtoB(PoseStack graphics, Matrix4f matrix, int nodeAX, int nodeAY, int nodeBX, int nodeBY, int nodeMidY, float halfLineWidth, Color color) {
+        VertexConsumer buffer = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(GuiRenderTypes.GUI);
         drawInternalQuad(buffer, matrix, nodeAX - halfLineWidth, nodeAY, nodeAX + halfLineWidth, nodeMidY, color.r, color.g, color.b, color.a);
         float minX = Math.min(nodeAX, nodeBX) - halfLineWidth;
         float maxX = Math.max(nodeAX, nodeBX) + halfLineWidth;
