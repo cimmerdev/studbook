@@ -43,8 +43,8 @@ public class LineageScreen extends Screen {
     public static final int NODE_HEIGHT = NODE_WIDTH / 3;
     public static final int NODE_PADDING = 10; //min distance between nodes
 
-    public static final Quaternionf DEFAULT_ENTITY_POSE = new Quaternionf( 0.916,  -0.050,  0.379, -0.121);
-    public static final Quaternionf DEFAULT_CAMERA_POSE = new Quaternionf(0, 0, 0, 1);
+    public static final float DEFAULT_ENTITY_POSE = 564.0F;
+    public static final float DEFAULT_CAMERA_POSE = -37.26F;
 
     int viewportX = WINDOW_PADDING*2 + SIDEPANEL_WIDTH;
     int viewportY = WINDOW_PADDING*2 + HEADER_HEIGHT + HEADER_HEIGHT;

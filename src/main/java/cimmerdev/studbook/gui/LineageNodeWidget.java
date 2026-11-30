@@ -74,7 +74,7 @@ public class LineageNodeWidget extends AbstractWidget {
         graphics.setColor(1.f, 1.f, 1.f, 1.f);
 
         textWidget.render(graphics, mouseX, mouseY, partialTick);
-        InventoryScreen.renderEntityInInventory(graphics, this.x + this.width/3/2, this.y + this.height - PADDING*2 - PADDING/2, 20, DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
+        InventoryScreen.renderEntityInInventory(this.x + this.width/3/2, this.y + this.height - PADDING*2 - PADDING/2, 20, DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
 
         // Hover outline
         int borderColor = this.isHoveredOrFocused() ? 0xFFFFFFFF : 0x00A0A0A0;
