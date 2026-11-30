@@ -21,6 +21,7 @@ import net.minecraft.network.chat.TextComponent;
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraftforge.client.gui.GuiUtils;
 import org.jetbrains.annotations.NotNull;
 import org.lwjgl.glfw.GLFW;
 
@@ -140,19 +141,21 @@ public class LineageScreen extends Screen {
         // side panel texture 252x140 px
         RenderSystem.setShaderColor(0.75f, 0.75f, 0.75f, 1.f);
         int widthSidePanel = this.width > 360 ? 180 : viewportWidth;
-        poseStack.blitNineSliced(
+        GuiUtils.drawContinuousTexturedBox(
+                poseStack,
                 ADVANCEMENT_WIDGETS,
                 (int) ((this.width/4 - widthSidePanel/2) / viewportScale), (int) ((this.height/2) + FONT_LINE_HEIGHT*4),
+                0, 154,
                 widthSidePanel, viewportHeight/2,
-                5,
                 26, 26,
-                0, 154
+                5, 5, 5, 5,
+                0.f
         );
         RenderSystem.setShaderColor(1.f, 1.f, 1.f, 1.f);
 
         scrollBox.render(poseStack, mouseX, mouseY, partialTick);
 
-        InventoryScreen.renderEntityInInventory(poseStack, this.width/4, (this.height/2) - PADDING - FONT_LINE_HEIGHT*2, 30, DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
+        InventoryScreen.renderEntityInInventory(this.width/4, (this.height/2) - PADDING - FONT_LINE_HEIGHT*2, 30, DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
 
         targetNodeText.render(poseStack, mouseX, mouseY, partialTick);
         statusNodeText.renderWithHoverEffect(poseStack, mouseX, mouseY, partialTick, this);
