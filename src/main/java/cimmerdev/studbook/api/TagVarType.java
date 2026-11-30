@@ -1,10 +1,13 @@
 package cimmerdev.studbook.api;
 
+import cimmerdev.studbook.data.Gender;
 import com.mojang.serialization.Codec;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.Arrays;
 
 public enum TagVarType implements StringRepresentable {
     STRING("string") {
@@ -52,5 +55,8 @@ public enum TagVarType implements StringRepresentable {
 
     public abstract Object readFromNbt(CompoundTag tag, String key);
 
-    public static final Codec<TagVarType> CODEC = StringRepresentable.fromEnum(TagVarType::values);
+    public static final Codec<TagVarType> CODEC = StringRepresentable.fromEnum(TagVarType::values, name -> Arrays.stream(TagVarType.values())
+            .filter(g -> g.getSerializedName().equals(name))
+            .findFirst()
+            .orElse(null));
 }
