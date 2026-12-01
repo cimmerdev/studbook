@@ -3,6 +3,7 @@ package cimmerdev.studbook.gui;
 import cimmerdev.studbook.Studbook;
 import cimmerdev.studbook.data.NodeWidgetData;
 import cimmerdev.studbook.util.GuiRenderTypes;
+import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -51,7 +52,7 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     }
 
     @Override
-    public void render(@NotNull PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
+    public void renderButton(@NotNull PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
 
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(0.5f, 0.5f, 0.5f, 1.0f);
@@ -65,7 +66,15 @@ public class LineageTreeViewportWidget extends AbstractWidget {
         );
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
 
-        RenderSystem.enableScissor(this.x, this.y, this.x + getWidth(), this.y + getHeight());
+        Window window = Minecraft.getInstance().getWindow();
+        double scale = window.getGuiScale();
+
+        int scissorX = (int) (this.x * scale);
+        int scissorY = (int) (window.getHeight() - (this.y + height) * scale);
+        int scissorWidth = (int) (width * scale);
+        int scissorHeight = (int) (height * scale);
+
+        RenderSystem.enableScissor(scissorX, scissorY, scissorWidth, scissorHeight);
         poseStack.pushPose();
         poseStack.translate(this.x + offsetX, this.y + offsetY, 0);
         poseStack.scale(zoomScale, zoomScale, 1.0f);
@@ -161,16 +170,16 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     }
 
     private boolean isNodeVisible(LineageNodeWidget node, int viewX, int viewY, int viewWidth, int viewHeight) {
-        double nodeTrueX = node.x * zoomScale + x + offsetX;
-        double nodeTrueY = node.y * zoomScale + y + offsetY;
-
-        double nodeTrueWidth = node.getWidth() * zoomScale;
-        double nodeTrueHeight = node.getHeight() * zoomScale;
-
-        if (nodeTrueX + nodeTrueWidth <= viewX) return false;
-        if (nodeTrueX >= viewX + viewWidth) return false;
-        if (nodeTrueY + nodeTrueHeight <= viewY) return false;
-        if (nodeTrueY >= viewY + viewHeight) return false;
+//        double nodeTrueX = node.x * zoomScale + x + offsetX;
+//        double nodeTrueY = node.y * zoomScale + y + offsetY;
+//
+//        double nodeTrueWidth = node.getWidth() * zoomScale;
+//        double nodeTrueHeight = node.getHeight() * zoomScale;
+//
+//        if (nodeTrueX + nodeTrueWidth <= viewX) return false;
+//        if (nodeTrueX >= viewX + viewWidth) return false;
+//        if (nodeTrueY + nodeTrueHeight <= viewY) return false;
+//        if (nodeTrueY >= viewY + viewHeight) return false;
         return true;
     }
 
@@ -184,25 +193,26 @@ public class LineageTreeViewportWidget extends AbstractWidget {
         this.offsetY = viewportCenterY - this.y - (nodeCenterY * zoomScale);
     }
 
-    public void drawLinesBetweenParentsAndChild(PoseStack graphics, UUID parentAId, UUID parentBId, LineageNodeWidget child, int lineColor)
+    public void drawLinesBetweenParentsAndChild(PoseStack poseStack, UUID parentAId, UUID parentBId, LineageNodeWidget child, int lineColor)
     {
         if(parentAId != null) {
             LineageNodeWidget parentA = nodes.get(parentAId);
-            if (parentA != null) { drawLineBetweenNodes(graphics, parentA, child, 2.f, Color.fromHex(0xFF000000)); }
+            if (parentA != null) { drawLineBetweenNodes(poseStack, parentA, child, 2.f, Color.fromHex(0xFF000000)); }
         }
         if(parentBId != null) {
             LineageNodeWidget parentB = nodes.get(parentBId);
-            if (parentB != null) { drawLineBetweenNodes(graphics, parentB, child, 2.f, Color.fromHex(0xFF000000)); }
+            if (parentB != null) { drawLineBetweenNodes(poseStack, parentB, child, 2.f, Color.fromHex(0xFF000000)); }
         }
         // We separate outer and inner lines render to prevent outline borders between two parents of the same node
         if(parentAId != null) {
             LineageNodeWidget parentA = nodes.get(parentAId);
-            if (parentA != null) { drawLineBetweenNodes(graphics, parentA, child, 1.f, Color.fromHex(lineColor)); }
+            if (parentA != null) { drawLineBetweenNodes(poseStack, parentA, child, 1.f, Color.fromHex(lineColor)); }
         }
         if(parentBId != null) {
             LineageNodeWidget parentB = nodes.get(parentBId);
-            if (parentB != null) { drawLineBetweenNodes(graphics, parentB, child, 1.f, Color.fromHex(lineColor)); }
+            if (parentB != null) { drawLineBetweenNodes(poseStack, parentB, child, 1.f, Color.fromHex(lineColor)); }
         }
+        Minecraft.getInstance().renderBuffers().bufferSource().endBatch(GuiRenderTypes.GUI);
     }
 
     public void drawLineBetweenNodes(PoseStack poseStack, LineageNodeWidget nodeParent, LineageNodeWidget nodeChild, float lineWidth, Color color) {
@@ -215,7 +225,6 @@ public class LineageTreeViewportWidget extends AbstractWidget {
         int nodeMidY = nodeBY - (LineageScreen.NODE_HEIGHT + LineageScreen.NODE_PADDING);
 
         Matrix4f matrix = poseStack.last().pose();
-
         drawLineFromAtoB(poseStack, matrix, nodeAX, nodeAY, nodeBX, nodeBY, nodeMidY, lineWidth, color);
 
         Minecraft.getInstance().renderBuffers().bufferSource().endBatch();
