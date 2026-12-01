@@ -37,6 +37,11 @@ public class MultiLineTextWidget extends AbstractWidget {
         return font.width(getMessage().getVisualOrderText());
     }
 
+    @Override
+    public int getHeight() {
+        return label.getLineCount() * font.lineHeight;
+    }
+
     public void setMaxWidth(int maxWidth) { this.maxWidth = maxWidth; label = MultiLineLabel.create(font, getMessage(), maxWidth); }
 
     public void setCentered(boolean centered) {
