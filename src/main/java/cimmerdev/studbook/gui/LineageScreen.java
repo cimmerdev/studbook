@@ -4,6 +4,7 @@ import cimmerdev.studbook.ClientConfig;
 import cimmerdev.studbook.data.EntityTypeInfoListener;
 import cimmerdev.studbook.data.NodeWidgetData;
 import cimmerdev.studbook.data.Gender;
+import cimmerdev.studbook.util.GuiUtilStudbook;
 import cimmerdev.studbook.util.LineageLayoutEngine;
 import com.mojang.blaze3d.systems.RenderSystem;
 import cimmerdev.studbook.api.EntityInfoTag;
@@ -21,7 +22,6 @@ import net.minecraft.network.chat.TextComponent;
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.client.gui.GuiUtils;
 import org.jetbrains.annotations.NotNull;
 import org.lwjgl.glfw.GLFW;
 
@@ -141,7 +141,7 @@ public class LineageScreen extends Screen {
         // side panel texture 252x140 px
         RenderSystem.setShaderColor(0.75f, 0.75f, 0.75f, 1.f);
         int widthSidePanel = this.width > 360 ? 180 : viewportWidth;
-        GuiUtils.drawContinuousTexturedBox(
+        GuiUtilStudbook.drawContinuousTexturedBoxWithTint(
                 poseStack,
                 ADVANCEMENT_WIDGETS,
                 (int) ((this.width/4 - widthSidePanel/2) / viewportScale), (int) ((this.height/2) + FONT_LINE_HEIGHT*4),
