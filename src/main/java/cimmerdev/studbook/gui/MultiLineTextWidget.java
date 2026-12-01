@@ -17,7 +17,7 @@ public class MultiLineTextWidget extends AbstractWidget {
     private boolean isCentered;
 
     public MultiLineTextWidget(Component message, Font font) {
-        this(0, 0, font.width(message), message, font, 0xFFFFFF);
+        this(0, 0, font.width(message.getVisualOrderText()), message, font, 0xFFFFFF);
     }
 
     public MultiLineTextWidget(int x, int y, int width, Component message, Font font, int color) {
@@ -32,9 +32,12 @@ public class MultiLineTextWidget extends AbstractWidget {
 
     public Font getFont() { return font; }
 
-    public void setMaxWidth(int maxWidth) {
-        this.maxWidth = maxWidth;
+    @Override
+    public int getWidth() {
+        return font.width(getMessage().getVisualOrderText());
     }
+
+    public void setMaxWidth(int maxWidth) { this.maxWidth = maxWidth; label = MultiLineLabel.create(font, getMessage(), maxWidth); }
 
     public void setCentered(boolean centered) {
         isCentered = centered;
@@ -46,16 +49,17 @@ public class MultiLineTextWidget extends AbstractWidget {
     }
 
     @Override
-    public void setMessage(Component message) {
+    public void setMessage(@NotNull Component message) {
         super.setMessage(message);
+        this.setWidth(this.getFont().width(message.getVisualOrderText()));
         label = MultiLineLabel.create(font, message, maxWidth);
     }
 
     @Override
     public void renderButton(@NotNull PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
         if(isCentered) {
-            int finalWidth = Math.min(font.width(getMessage()), maxWidth);
-            label.renderCentered(poseStack, x + (finalWidth/2), y, font.lineHeight, color);
+            //int finalWidth = Math.min(font.width(getMessage()), maxWidth);
+            label.renderCentered(poseStack, x + (getWidth()/2), y, font.lineHeight, color);
         }
         else label.renderLeftAligned(poseStack, x, y, font.lineHeight, color);
 
