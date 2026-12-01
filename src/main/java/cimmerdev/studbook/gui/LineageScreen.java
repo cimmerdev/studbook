@@ -133,9 +133,9 @@ public class LineageScreen extends Screen {
         poseStack.scale(viewportScale, viewportScale, 1.f);
         RenderSystem.enableBlend();
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
-        RenderSystem.setShaderTexture(0, ADVANCEMENT_WIDGETS);
+        RenderSystem.setShaderTexture(0, ADVANCEMENT_WINDOW);
         blit(poseStack, viewportX, viewportY, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
-        drawString(poseStack, font, new TranslatableComponent("studbook.gui.viewport.title") , (viewportX + WINDOW_TITLE_X), (viewportY + WINDOW_TITLE_Y), 4210752);
+        font.draw(poseStack, new TranslatableComponent("studbook.gui.viewport.title") , (viewportX + WINDOW_TITLE_X), (viewportY + WINDOW_TITLE_Y), 4210752);
         poseStack.popPose();
 
         // side panel texture 252x140 px
