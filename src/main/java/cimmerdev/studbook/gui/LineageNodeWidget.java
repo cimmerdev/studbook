@@ -1,8 +1,11 @@
 package cimmerdev.studbook.gui;
 
 import cimmerdev.studbook.data.NodeWidgetData;
+import cimmerdev.studbook.util.GuiUtilStudbook;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Vector4f;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -11,6 +14,7 @@ import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.client.gui.GuiUtils;
 import org.jetbrains.annotations.NotNull;
+import org.lwjgl.opengl.GL11;
 
 import static cimmerdev.studbook.gui.LineageScreen.*;
 
@@ -19,6 +23,10 @@ public class LineageNodeWidget extends AbstractWidget {
     public final NodeWidgetData data;
     public boolean isSelected = false;
     LivingEntity entityToRender;
+
+    private float offsetX = 0;
+    private float offsetY = 0;
+    private float zoom = 0.f;
 
     private static final int PADDING = 5;
 
@@ -40,13 +48,13 @@ public class LineageNodeWidget extends AbstractWidget {
         textWidget.setMaxWidth(maxWidth);
         textWidget.setPosition(textX, textY);
         iconsWidget.setMaxWidth(maxWidth);
-        iconsWidget.setPosition((x+ width - PADDING - iconsWidget.getWidth()*2)/2, (y + height - PADDING*2 - iconsWidget.getHeight())/2);
+        iconsWidget.setPosition((x + width - PADDING - iconsWidget.getWidth()*2)/2, (y + height - PADDING*2 - iconsWidget.getHeight())/2);
 
         this.entityToRender = this.data.getOrCreateClientEntity();
     }
 
     @Override
-    public void render(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
+    public void renderButton(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
 
         int textureU = 0;
         int textureV = 154;
@@ -55,7 +63,7 @@ public class LineageNodeWidget extends AbstractWidget {
         float colorIntensity = this.isSelected ? 0.75f : 1.f;
         RenderSystem.setShaderColor(colorIntensity,colorIntensity, colorIntensity, 1.f);
          //node texture
-        GuiUtils.drawContinuousTexturedBox(
+        GuiUtilStudbook.drawContinuousTexturedBoxWithTint(
                 poseStack,
                 ADVANCEMENT_WIDGETS,
                 this.x, this.y,
@@ -66,7 +74,7 @@ public class LineageNodeWidget extends AbstractWidget {
                 0.f
         );
         // square for preview mesh
-        GuiUtils.drawContinuousTexturedBox(
+        GuiUtilStudbook.drawContinuousTexturedBoxWithTint(
                 poseStack,
                 ADVANCEMENT_WIDGETS,
                 this.x + PADDING, this.y + PADDING,
@@ -80,7 +88,15 @@ public class LineageNodeWidget extends AbstractWidget {
         RenderSystem.setShaderColor(1.f, 1.f, 1.f, 1.f);
 
         textWidget.render(poseStack, mouseX, mouseY, partialTick);
-        InventoryScreen.renderEntityInInventory(this.x + this.width/3/2, this.y + this.height - PADDING*2 - PADDING/2, 20, DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
+
+        int entityLocalX = this.x + this.width/3/2;
+        int entityLocalY = this.y + this.height - PADDING*2 - PADDING/2;
+
+        Vector4f pos = new Vector4f(entityLocalX, entityLocalY, 0.0f, 1.0f);
+        pos.transform(poseStack.last().pose());
+
+        RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
+        InventoryScreen.renderEntityInInventory((int)(pos.x()), (int)(pos.y()), (int)(20 * zoom), DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
 
         // Hover outline
         int borderColor = this.isHoveredOrFocused() ? 0xFFFFFFFF : 0x00A0A0A0;
@@ -101,6 +117,12 @@ public class LineageNodeWidget extends AbstractWidget {
         fill(poseStack, x, y + height - 1, x + width, y + height, color);
         fill(poseStack, x, y + 1, x + 1, y + height - 1, color);
         fill(poseStack, x + width - 1, y + 1, x + width, y + height - 1, color);
+    }
+
+    public void setPoseStackTransforms(float offsetX, float offsetY, float zoom) {
+        this.zoom = zoom;
+        this.offsetX = offsetX;
+        this.offsetY = offsetY;
     }
 
     @Override
