@@ -36,7 +36,7 @@ public class SpawnDespawnEventHandler {
             LineageManager manager = LineageManager.get(serverLevel);
             UUID playerId = (event.getCausedByPlayer() == null) ? null : event.getCausedByPlayer().getUUID();
             // RHG mod use pregnancy mechanics and don't use UUIDs generated during construction so registerBirthInstant fails
-            if (EntityType.getKey(parentA.getType()).getNamespace().equals("horse_colors")) {
+            if (EntityType.getKey(parentA.getType()).getNamespace().equals("horse_colors")||EntityType.getKey(parentA.getType()).getNamespace().equals("eanimod")) {
                 manager.registerPregnancy(parentA, parentB, playerId);
             } else manager.registerBirthInstant(child, parentA, parentB, playerId, System.currentTimeMillis(), serverLevel.getGameTime());
         }
