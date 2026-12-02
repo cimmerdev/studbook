@@ -74,7 +74,7 @@ public class LineageTreeViewportWidget extends AbstractWidget {
         int scissorWidth = (int) (width * scale);
         int scissorHeight = (int) (height * scale);
 
-        //RenderSystem.enableScissor(scissorX, scissorY, scissorWidth, scissorHeight);
+        RenderSystem.enableScissor(scissorX, scissorY, scissorWidth, scissorHeight);
         poseStack.pushPose();
         poseStack.translate(this.x + offsetX, this.y + offsetY, 0);
         poseStack.scale(zoomScale, zoomScale, 1.0f);
