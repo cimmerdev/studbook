@@ -96,7 +96,7 @@ public class LineageNodeWidget extends AbstractWidget {
 
         RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
         //InventoryScreen.renderEntityInInventory((int)(pos.x()), (int)(pos.y()), (int)(20 * zoom), DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
-        RenderEntityGUI.renderEntity((int)(pos.x()), (int)(pos.y()), (int)(20 * zoom), ENTITY_TILT, ENTITY_TURN, entityToRender);
+        RenderEntityGUI.renderEntity(poseStack, entityLocalX, entityLocalY, 20, ENTITY_TILT, ENTITY_TURN, entityToRender);
 
         // Hover outline
         int borderColor = this.isHoveredOrFocused() ? 0xFFFFFFFF : 0x00A0A0A0;

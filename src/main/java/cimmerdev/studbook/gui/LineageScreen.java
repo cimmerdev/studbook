@@ -155,7 +155,7 @@ public class LineageScreen extends Screen {
 
         scrollBox.render(poseStack, mouseX, mouseY, partialTick);
 
-        RenderEntityGUI.renderEntity(this.width/4, (this.height/2) - PADDING - FONT_LINE_HEIGHT*2, 30, ENTITY_TILT, ENTITY_TURN, entityToRender);
+        RenderEntityGUI.renderEntity(poseStack, this.width/4, (this.height/2) - PADDING - FONT_LINE_HEIGHT*2, 30, ENTITY_TILT, ENTITY_TURN, entityToRender);
 
         targetNodeText.render(poseStack, mouseX, mouseY, partialTick);
         statusNodeText.renderWithHoverEffect(poseStack, mouseX, mouseY, partialTick, this);

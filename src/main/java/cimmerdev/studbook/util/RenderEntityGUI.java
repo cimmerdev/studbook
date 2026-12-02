@@ -12,11 +12,12 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.world.entity.LivingEntity;
 
 public class RenderEntityGUI {
-    public static void renderEntity(int x, int y, int scale, float tilt, float turn, LivingEntity entity) {
-        PoseStack posestack = RenderSystem.getModelViewStack();
-        posestack.pushPose();
-        posestack.translate((double)x, (double)y, 1050.0D);
-        posestack.scale(1.0F, 1.0F, -1.0F);
+    public static void renderEntity(PoseStack poseStack, int x, int y, int scale, float tilt, float turn, LivingEntity entity) {
+        PoseStack modelViewStack = RenderSystem.getModelViewStack();
+        modelViewStack.pushPose();
+        modelViewStack.mulPoseMatrix(poseStack.last().pose());
+        modelViewStack.translate((double)x, (double)y, 1050.0D);
+        modelViewStack.scale(1.0F, 1.0F, -1.0F);
         RenderSystem.applyModelViewMatrix();
         PoseStack posestack1 = new PoseStack();
         posestack1.translate(0.0D, 0.0D, 1000.0D);
@@ -62,7 +63,7 @@ public class RenderEntityGUI {
         entity.xRotO = xRotO;
         entity.yHeadRotO = yHeadRotO;
         entity.yHeadRot = yHeadRot;
-        posestack.popPose();
+        modelViewStack.popPose();
         RenderSystem.applyModelViewMatrix();
         Lighting.setupFor3DItems();
     }
