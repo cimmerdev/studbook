@@ -25,7 +25,7 @@
 
 ### Versions
 
-This mod is currently for Forge only, Minecraft v1.20.1
+This mod is currently for Forge only, Minecraft v1.20.1 or v.1.18.2
 
 ## Overview
 
