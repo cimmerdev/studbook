@@ -171,16 +171,16 @@ public class LineageTreeViewportWidget extends AbstractWidget {
     }
 
     private boolean isNodeVisible(LineageNodeWidget node, int viewX, int viewY, int viewWidth, int viewHeight) {
-//        double nodeTrueX = node.x * zoomScale + x + offsetX;
-//        double nodeTrueY = node.y * zoomScale + y + offsetY;
-//
-//        double nodeTrueWidth = node.getWidth() * zoomScale;
-//        double nodeTrueHeight = node.getHeight() * zoomScale;
-//
-//        if (nodeTrueX + nodeTrueWidth <= viewX) return false;
-//        if (nodeTrueX >= viewX + viewWidth) return false;
-//        if (nodeTrueY + nodeTrueHeight <= viewY) return false;
-//        if (nodeTrueY >= viewY + viewHeight) return false;
+        double nodeTrueX = node.x * zoomScale + x + offsetX;
+        double nodeTrueY = node.y * zoomScale + y + offsetY;
+
+        double nodeTrueWidth = node.getWidth() * zoomScale;
+        double nodeTrueHeight = node.getHeight() * zoomScale;
+
+        if (nodeTrueX + nodeTrueWidth <= viewX) return false;
+        if (nodeTrueX >= viewX + viewWidth) return false;
+        if (nodeTrueY + nodeTrueHeight <= viewY) return false;
+        if (nodeTrueY >= viewY + viewHeight) return false;
         return true;
     }
 
