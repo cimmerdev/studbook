@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.world.entity.LivingEntity;
 
 public class RenderEntityGUI {
-    public static void renderEntity(int x, int y, int scale, LivingEntity entity) {
+    public static void renderEntity(int x, int y, int scale, float tilt, float turn, LivingEntity entity) {
         PoseStack posestack = RenderSystem.getModelViewStack();
         posestack.pushPose();
         posestack.translate((double)x, (double)y, 1050.0D);
@@ -22,21 +22,27 @@ public class RenderEntityGUI {
         posestack1.translate(0.0D, 0.0D, 1000.0D);
         posestack1.scale((float)scale, (float)scale, (float)scale);
         Quaternion zRot = Vector3f.ZP.rotationDegrees(180.0F);
-        Quaternion xTilt = Vector3f.XP.rotationDegrees(-15.0F);
-        Quaternion yTurn = Vector3f.YP.rotationDegrees(45.0F);
+        Quaternion xTilt = Vector3f.XP.rotationDegrees(tilt);
+        Quaternion yTurn = Vector3f.YP.rotationDegrees(turn);
         zRot.mul(xTilt);
         zRot.mul(yTurn);
         posestack1.mulPose(zRot);
-        float f2 = entity.yBodyRot;
-        float f3 = entity.getYRot();
-        float f4 = entity.getXRot();
-        float f5 = entity.yHeadRotO;
-        float f6 = entity.yHeadRot;
+        float yBodyRot = entity.yBodyRot;
+        float yBodyRotO = entity.yBodyRotO;
+        float yRot = entity.getYRot();
+        float yRotO = entity.yRotO;
+        float xRot = entity.getXRot();
+        float xRotO = entity.xRotO;
+        float yHeadRotO = entity.yHeadRotO;
+        float yHeadRot = entity.yHeadRot;
         entity.yBodyRot = 180.0F;
+        entity.yBodyRotO = 180.0F;
         entity.setYRot(180.0F);
-        entity.setXRot(0.F);
-        entity.yHeadRot = entity.getYRot();
-        entity.yHeadRotO = entity.getYRot();
+        entity.yRotO = 180.0F;
+        entity.setXRot(0.0F);
+        entity.xRotO = 0.0F;
+        entity.yHeadRot = 180.0F;
+        entity.yHeadRotO = 180.0F;
         Lighting.setupForEntityInInventory();
         EntityRenderDispatcher entityrenderdispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
         xTilt.conj();
@@ -48,11 +54,14 @@ public class RenderEntityGUI {
         });
         multibuffersource$buffersource.endBatch();
         entityrenderdispatcher.setRenderShadow(true);
-        entity.yBodyRot = f2;
-        entity.setYRot(f3);
-        entity.setXRot(f4);
-        entity.yHeadRotO = f5;
-        entity.yHeadRot = f6;
+        entity.yBodyRot = yBodyRot;
+        entity.yBodyRotO = yBodyRotO;
+        entity.setYRot(yRot);
+        entity.yRotO = yRotO;
+        entity.setXRot(xRot);
+        entity.xRotO = xRotO;
+        entity.yHeadRotO = yHeadRotO;
+        entity.yHeadRot = yHeadRot;
         posestack.popPose();
         RenderSystem.applyModelViewMatrix();
         Lighting.setupFor3DItems();

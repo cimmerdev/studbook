@@ -2,17 +2,16 @@ package cimmerdev.studbook.gui;
 
 import cimmerdev.studbook.data.NodeWidgetData;
 import cimmerdev.studbook.util.GuiUtilStudbook;
+import cimmerdev.studbook.util.RenderEntityGUI;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector4f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.client.gui.GuiUtils;
 import org.jetbrains.annotations.NotNull;
 import org.lwjgl.opengl.GL11;
 
@@ -96,7 +95,8 @@ public class LineageNodeWidget extends AbstractWidget {
         pos.transform(poseStack.last().pose());
 
         RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
-        InventoryScreen.renderEntityInInventory((int)(pos.x()), (int)(pos.y()), (int)(20 * zoom), DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
+        //InventoryScreen.renderEntityInInventory((int)(pos.x()), (int)(pos.y()), (int)(20 * zoom), DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
+        RenderEntityGUI.renderEntity((int)(pos.x()), (int)(pos.y()), (int)(20 * zoom), ENTITY_TILT, ENTITY_TURN, entityToRender);
 
         // Hover outline
         int borderColor = this.isHoveredOrFocused() ? 0xFFFFFFFF : 0x00A0A0A0;

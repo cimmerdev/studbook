@@ -6,6 +6,7 @@ import cimmerdev.studbook.data.NodeWidgetData;
 import cimmerdev.studbook.data.Gender;
 import cimmerdev.studbook.util.GuiUtilStudbook;
 import cimmerdev.studbook.util.LineageLayoutEngine;
+import cimmerdev.studbook.util.RenderEntityGUI;
 import com.mojang.blaze3d.systems.RenderSystem;
 import cimmerdev.studbook.api.EntityInfoTag;
 import cimmerdev.studbook.util.VanillaEntityTags;
@@ -14,7 +15,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -43,8 +43,8 @@ public class LineageScreen extends Screen {
     public static final int NODE_HEIGHT = NODE_WIDTH / 3;
     public static final int NODE_PADDING = 10; //min distance between nodes
 
-    public static final float DEFAULT_ENTITY_POSE = 564.0F;
-    public static final float DEFAULT_CAMERA_POSE = -37.26F;
+    public static final float ENTITY_TILT = -15.F;
+    public static final float ENTITY_TURN = 45.F;
 
     int viewportX = WINDOW_PADDING*2 + SIDEPANEL_WIDTH;
     int viewportY = WINDOW_PADDING*2 + HEADER_HEIGHT + HEADER_HEIGHT;
@@ -155,7 +155,7 @@ public class LineageScreen extends Screen {
 
         scrollBox.render(poseStack, mouseX, mouseY, partialTick);
 
-        InventoryScreen.renderEntityInInventory(this.width/4, (this.height/2) - PADDING - FONT_LINE_HEIGHT*2, 30, DEFAULT_ENTITY_POSE, DEFAULT_CAMERA_POSE, entityToRender);
+        RenderEntityGUI.renderEntity(this.width/4, (this.height/2) - PADDING - FONT_LINE_HEIGHT*2, 30, ENTITY_TILT, ENTITY_TURN, entityToRender);
 
         targetNodeText.render(poseStack, mouseX, mouseY, partialTick);
         statusNodeText.renderWithHoverEffect(poseStack, mouseX, mouseY, partialTick, this);
