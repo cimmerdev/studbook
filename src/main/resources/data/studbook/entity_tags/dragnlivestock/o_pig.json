@@ -6,7 +6,7 @@
       {
         "raw_value": "0",
         "translated_value": {
-          "translate": "tooltip.dragnlivestock.jade.female.tooltip",
+          "translate": "studbook.gui.sidepanel.gender.female",
           "color": "#fc037e"
         },
         "gender_enum": "female"
@@ -14,7 +14,7 @@
       {
         "raw_value": "1",
         "translated_value": {
-          "translate": "tooltip.dragnlivestock.jade.male.tooltip",
+          "translate": "studbook.gui.sidepanel.gender.male",
           "color": "#0380fc"
         },
         "gender_enum": "male"
@@ -48,14 +48,6 @@
           "translate": "Berkshire"
         }
       }
-    },
-    {
-      "tag_name": "Quality",
-      "translated_name": {
-        "translate": "Quality (%)"
-      },
-      "variable_type": "int",
-      "mapped_values": {}
     }
   ]
 }
