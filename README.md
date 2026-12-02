@@ -4,7 +4,7 @@
 
  Minecraft mod for tracking lineage of your animals
 
- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/studboo)
+ [CurseForge](https://www.curseforge.com/minecraft/mc-mods/studbook)
 
 ## Features
 
