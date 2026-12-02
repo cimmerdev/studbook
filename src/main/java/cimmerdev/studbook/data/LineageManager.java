@@ -11,6 +11,7 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.UsernameCache;
 import org.jetbrains.annotations.NotNull;
 import java.lang.reflect.Field;
@@ -68,13 +69,18 @@ public class LineageManager extends SavedData {
             }
         }
         if (EntityType.getKey(child.getType()).getNamespace().equals("horse_colors")) {
-            Field motherField = getFieldOfModdedEntityClass(child, "motherUUID", "sekelsta.horse_colors.entity.AbstractHorseGenetic");
-            try {
-                assert motherField != null;
-                motherId = (UUID) motherField.get(child);
-                if (motherId == null) return;
-            }
-            catch (IllegalAccessException e) { LogUtils.getLogger().info("[Studbook] Failed to access 'motherUUID' field in AbstractHorseGenetic class instance!");
+            // In this version RHG don't track mother UUID yet so we try to find one based on coordinates -  babies always spawn in parent's coord.
+            AABB searchBox = child.getBoundingBox().inflate(2.0D);
+            List<? extends AgeableMob> nearbyAdults = child.level.getEntitiesOfClass(
+                    AgeableMob.class,
+                    searchBox,
+                    candidate -> candidate != child && !candidate.isBaby() && candidate.isAlive()
+            );
+            AgeableMob closestMother = nearbyAdults.stream()
+                    .min(Comparator.comparingDouble(child::distanceToSqr))
+                    .orElse(null);
+            if (closestMother != null) {
+                motherId = closestMother.getUUID();
             }
         }
         if(pregnancies.get(motherId) == null) {
